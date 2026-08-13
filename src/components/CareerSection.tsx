@@ -70,6 +70,7 @@ const projects = [
     thumbnail: "/Portfolio_Video/Thumbnails/07.jpg",
     color: "primary",
   },
+  /*
   {
     title: "AI Mastery: Workshop Promo",
     category: "VIDEO EDITING",
@@ -79,6 +80,7 @@ const projects = [
     thumbnail: "/Portfolio_Video/Thumbnails/12.jpg",
     color: "accent",
   },
+  */
   {
     title: "Operations Masterclass Promo",
     category: "MOTION GRAPHICS",
