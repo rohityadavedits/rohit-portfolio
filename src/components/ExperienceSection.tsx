@@ -28,7 +28,7 @@ const experiences = [
     ]
   },
   {
-    year: "Oct 2025 - Present",
+    year: "Oct 2025 - Sept 2025",
     role: "Video Editor & Motion Graphic Designer",
     company: "Innothoughts Systems Pvt Ltd, Pune",
     description: "Full-time role managing video production and dynamic motion graphics for diverse digital platforms.",
@@ -37,6 +37,18 @@ const experiences = [
       "Strong understanding of storytelling, pacing, color grading, sound design, and motion graphics",
       "Managed end-to-end post-production workflows including footage organization, rough cuts, and final edits",
       "Exported optimized content for multiple platforms and managed digital asset organization"
+    ]
+  },
+  {
+    year: "Sept 2025 - Present",
+    role: "Video Editor & AI Content Creator",
+    company: "MindLyft AI, Pune",
+    description: "Role managing diverse video production, educational content editing, and generative AI video creation for digital and social media platforms.",
+    achievements: [
+      "Edited podcasts, lectures, explainer videos, and educational content alongside social media AI videos",
+      "Created original AI-generated videos using advanced generative AI tools",
+      "Applied strong storytelling, pacing, sound design, and motion graphics to enhance viewer engagement",
+      "Delivered platform-optimized exports and managed structured post-production workflows"
     ]
   },
 ];
@@ -80,7 +92,7 @@ const ExperienceSection = () => {
             className="absolute left-6 top-0 bottom-12 w-px bg-gradient-to-b from-transparent via-primary/40 to-transparent origin-top z-0 block md:hidden"
           />
 
-          <div className="flex flex-col-reverse md:flex-row md:flex-nowrap justify-center md:gap-x-8 gap-y-0 md:gap-y-10 pb-8 scrollbar-hide" style={{ scrollbarWidth: "none" }}>
+          <div className="flex flex-col-reverse md:flex-row md:flex-nowrap justify-center md:gap-x-4 lg:gap-x-6 gap-y-0 md:gap-y-10 pb-8 scrollbar-hide" style={{ scrollbarWidth: "none" }}>
             {experiences.map((item, i) => (
               <motion.div
                 key={i}
@@ -88,7 +100,7 @@ const ExperienceSection = () => {
                 whileInView={{ opacity: 1, x: 0 }}
                 viewport={{ once: false, amount: 0.2 }}
                 transition={{ delay: 0.4 + (i * 0.1), duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-                className="flex-shrink-0 w-full md:max-w-[320px] relative pt-0 pb-12 md:pt-12 px-2 pl-12 md:pl-2 text-left md:text-center group"
+                className="w-full md:flex-1 md:min-w-0 md:max-w-[300px] relative pt-0 pb-12 md:pt-12 px-2 pl-12 md:pl-2 text-left md:text-center group"
                 onMouseEnter={() => setHoveredIndex(i)}
                 onMouseLeave={() => setHoveredIndex(null)}
               >
@@ -134,7 +146,7 @@ const ExperienceSection = () => {
                 <div className="mt-2 flex md:justify-center">
                   <Building2 size={16} className="text-secondary" />
                 </div>
-                <h4 className="font-display font-semibold text-sm mt-2 leading-tight group-hover:text-primary transition-colors cursor-default md:whitespace-nowrap">{item.role}</h4>
+                <h4 className="font-display font-semibold text-sm mt-2 leading-tight group-hover:text-primary transition-colors cursor-default">{item.role}</h4>
                 <p className="text-xs text-muted-foreground/100 mt-1 font-bold">{item.company}</p>
                 <p className="text-[10px] text-muted-foreground/80 mt-1 leading-relaxed max-w-[250px] mx-auto">
                   {item.description}

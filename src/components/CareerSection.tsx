@@ -24,6 +24,35 @@ const projects = [
     color: "accent",
   },
   {
+    title: "MindLyft AI Admissions Promo",
+    category: "MOTION GRAPHICS",
+    isVertical: true,
+    description: "MindLyft AI promo reel: Bridging the gap between college syllabus and hands-on engineering.",
+    keyRole: "Created 2D motion graphics, vector UI animations, and dynamic typography in After Effects, with presenter integration, editing, and sound design in Premiere Pro.",
+    video: "https://vimeo.com/1251030797",
+    thumbnail: "/Portfolio_Video/Thumbnails/08.jpg",
+    color: "secondary",
+  },
+  {
+    title: "AI Mastery: Workshop Promo",
+    category: "VIDEO EDITING",
+    description: "Fast-paced promo with Pritam Nagrale, showcasing AI in business to drive workshop sign-ups.",
+    keyRole: "Handled end-to-end editing with fast cuts, bold motion graphics, and polished visuals to elevate the overall impact.",
+    video: "https://vimeo.com/1174274573",
+    thumbnail: "/Portfolio_Video/Thumbnails/12.jpg",
+    color: "accent",
+  },
+  {
+    title: "Build JARVIS with Claude",
+    category: "MOTION GRAPHICS",
+    isVertical: true,
+    description: "MindLyft AI reel: Build a custom AI assistant with Claude, GitHub, and ElevenLabs.",
+    keyRole: "Generated the motion graphics and UI animations with Claude AI (Opus) and voiceover in ElevenLabs, then edited the cuts, SFX, and sound design in Premiere Pro.",
+    video: "https://vimeo.com/1251030313",
+    thumbnail: "/Portfolio_Video/Thumbnails/08.jpg",
+    color: "secondary",
+  },
+  {
     title: "Digital Card Ad",
     category: "MOTION GRAPHICS",
     description: "A premium 2D motion design piece for a financial technology product.",
@@ -51,16 +80,16 @@ const projects = [
     thumbnail: "/Portfolio_Video/Thumbnails/05.jpg",
     color: "secondary",
   },
-  {
-    title: "Awakening Journey",
-    category: "VIDEO EDITING",
-    isVertical: true,
-    description: "A high-energy event teaser for a spiritual workshop and retreat series.",
-    keyRole: "Performed cinematic color grading on raw vlog-style footage and implemented fast-paced rhythmic editing to build emotional momentum and audience engagement.",
-    video: "https://vimeo.com/1174273539",
-    thumbnail: "/Portfolio_Video/Thumbnails/02.jpg",
-    color: "secondary",
-  },
+  // {
+  //   title: "Awakening Journey",
+  //   category: "VIDEO EDITING",
+  //   isVertical: true,
+  //   description: "A high-energy event teaser for a spiritual workshop and retreat series.",
+  //   keyRole: "Performed cinematic color grading on raw vlog-style footage and implemented fast-paced rhythmic editing to build emotional momentum and audience engagement.",
+  //   video: "https://vimeo.com/1174273539",
+  //   thumbnail: "/Portfolio_Video/Thumbnails/02.jpg",
+  //   color: "secondary",
+  // },
   {
     title: "Indigestion Kit Product Ad",
     category: "VIDEO EDITING",
@@ -70,17 +99,6 @@ const projects = [
     thumbnail: "/Portfolio_Video/Thumbnails/07.jpg",
     color: "primary",
   },
-  /*
-  {
-    title: "AI Mastery: Workshop Promo",
-    category: "VIDEO EDITING",
-    description: "Fast-paced promo with Pritam Nagrale, showcasing AI in business to drive workshop sign-ups.",
-    keyRole: "Handled end-to-end editing with fast cuts, bold motion graphics, and polished visuals to elevate the overall impact.",
-    video: "https://vimeo.com/1174274573",
-    thumbnail: "/Portfolio_Video/Thumbnails/12.jpg",
-    color: "accent",
-  },
-  */
   {
     title: "Operations Masterclass Promo",
     category: "MOTION GRAPHICS",
@@ -101,15 +119,15 @@ const projects = [
     thumbnail: "/Portfolio_Video/Thumbnails/10.jpg",
     color: "primary",
   },
-  {
-    title: "iThrive Certification Program",
-    category: "VIDEO EDITING",
-    description: "Promo for iThrive Academy & Research Centre showcases their Functional Nutrition Certification.",
-    keyRole: "Transformed a technical health topic into an engaging story through dynamic pacing, clean motion graphics, strategic B-roll, professional color grading, and polished audio.",
-    video: "https://vimeo.com/1174274684",
-    thumbnail: "/Portfolio_Video/Thumbnails/11.jpg",
-    color: "secondary",
-  },
+  // {
+  //   title: "iThrive Certification Program",
+  //   category: "VIDEO EDITING",
+  //   description: "Promo for iThrive Academy & Research Centre showcases their Functional Nutrition Certification.",
+  //   keyRole: "Transformed a technical health topic into an engaging story through dynamic pacing, clean motion graphics, strategic B-roll, professional color grading, and polished audio.",
+  //   video: "https://vimeo.com/1174274684",
+  //   thumbnail: "/Portfolio_Video/Thumbnails/11.jpg",
+  //   color: "secondary",
+  // },
   {
     title: "OhBeauty Promo",
     category: "VIDEO EDITING",
@@ -119,7 +137,7 @@ const projects = [
     video: "https://vimeo.com/1174274502",
     thumbnail: "/Portfolio_Video/Thumbnails/08.jpg",
     color: "secondary",
-  },
+  }
 ];
 
 interface CareerSectionProps {
