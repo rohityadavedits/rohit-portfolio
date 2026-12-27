@@ -1,144 +1,156 @@
-import { useRef, useMemo } from "react";
-import { Canvas, useFrame } from "@react-three/fiber";
-import { Float, MeshTransmissionMaterial, Text, Trail } from "@react-three/drei";
+"use client";
+
+import { useEffect, useRef } from "react";
 import * as THREE from "three";
 
-// Creative Prism Core - Represents the "eye" and lens
-function PrismCore() {
-  const mesh = useRef<THREE.Mesh>(null);
-
-  useFrame((state) => {
-    if (mesh.current) {
-      mesh.current.rotation.x = state.clock.elapsedTime * 0.2;
-      mesh.current.rotation.y = state.clock.elapsedTime * 0.1;
-    }
-  });
-
-  return (
-    <Float speed={2} rotationIntensity={0.5} floatIntensity={1}>
-      <mesh ref={mesh} scale={1.2}>
-        <octahedronGeometry args={[1, 0]} />
-        <meshPhysicalMaterial
-          color="#30d5c8"
-          transmission={1}
-          thickness={1}
-          roughness={0.1}
-          ior={1.5}
-          reflectivity={0.5}
-          transparent
-          opacity={0.8}
-        />
-      </mesh>
-    </Float>
+function floatObject(group: THREE.Group, time: number, intensity: number, height: number) {
+  group.rotation.set(
+    Math.cos(time) * intensity / 8,
+    Math.sin(time) * intensity / 8,
+    Math.sin(time) * intensity / 20,
   );
+  group.position.y = Math.sin(time) * height;
 }
 
-// Floating Shards - Representing screens/frames
-function Shards() {
-  const count = 8;
-  const shards = useMemo(() => {
-    return new Array(count).fill(0).map(() => ({
-      position: [
+export default function Scene3D({ active }: { active: boolean }) {
+  const canvasRef = useRef<HTMLCanvasElement>(null);
+  const setAnimationActive = useRef<((value: boolean) => void) | null>(null);
+
+  useEffect(() => {
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+
+    const context = canvas.getContext("webgl2", {
+      antialias: false,
+      alpha: true,
+      powerPreference: "high-performance",
+    });
+    if (!context) return;
+
+    const renderer = new THREE.WebGLRenderer({ canvas, context, antialias: false, alpha: true });
+    renderer.setClearColor(0x000000, 0);
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+
+    const scene = new THREE.Scene();
+    scene.fog = new THREE.Fog("#050505", 5, 20);
+    const camera = new THREE.PerspectiveCamera(45, 1, 0.1, 1000);
+    camera.position.z = 6;
+
+    const cyanLight = new THREE.PointLight("#30d5c8", 1);
+    cyanLight.position.set(10, 10, 10);
+    const goldLight = new THREE.PointLight("#d4a028", 0.5);
+    goldLight.position.set(-10, -10, -5);
+    scene.add(new THREE.AmbientLight(0xffffff, 0.5), cyanLight, goldLight);
+
+    const prismGeometry = new THREE.OctahedronGeometry(1);
+    const prismMaterial = new THREE.MeshPhysicalMaterial({
+      color: "#30d5c8",
+      transmission: 1,
+      thickness: 1,
+      roughness: 0.1,
+      ior: 1.5,
+      reflectivity: 0.5,
+      transparent: true,
+      opacity: 0.8,
+    });
+    const prism = new THREE.Mesh(prismGeometry, prismMaterial);
+    prism.scale.setScalar(1.2);
+    const prismFloat = new THREE.Group();
+    prismFloat.add(prism);
+    scene.add(prismFloat);
+    const prismPhase = Math.random() * Math.PI * 2;
+
+    const shardGeometry = new THREE.PlaneGeometry(1, 0.6);
+    const shardMaterials = ["#30d5c8", "#d4a028"].map((color) => new THREE.MeshPhysicalMaterial({
+      color,
+      transparent: true,
+      opacity: 0.15,
+      side: THREE.DoubleSide,
+      roughness: 0,
+      metalness: 0.8,
+    }));
+    const shards = Array.from({ length: 8 }, (_, index) => {
+      const mesh = new THREE.Mesh(shardGeometry, shardMaterials[index % shardMaterials.length]);
+      mesh.position.set(
         (Math.random() - 0.5) * 8,
         (Math.random() - 0.5) * 6,
-        (Math.random() - 0.5) * 4
-      ] as [number, number, number],
-      rotation: [
-        Math.random() * Math.PI,
-        Math.random() * Math.PI,
-        0
-      ] as [number, number, number],
-      scale: 0.5 + Math.random() * 0.5,
-    }));
-  }, []);
+        (Math.random() - 0.5) * 4,
+      );
+      mesh.rotation.set(Math.random() * Math.PI, Math.random() * Math.PI, 0);
+      mesh.scale.setScalar(0.5 + Math.random() * 0.5);
+      const group = new THREE.Group();
+      group.add(mesh);
+      scene.add(group);
+      return { group, speed: 1 + Math.random(), phase: Math.random() * Math.PI * 2 };
+    });
 
-  return (
-    <group>
-      {shards.map((props, i) => (
-        <Float key={i} speed={1 + Math.random()} rotationIntensity={2} floatIntensity={2}>
-          <mesh position={props.position} rotation={props.rotation} scale={props.scale}>
-            <planeGeometry args={[1, 0.6]} /> {/* 16:9 Aspect Ratio aspect */}
-            <meshPhysicalMaterial
-              color={i % 2 === 0 ? "#30d5c8" : "#d4a028"}
-              transparent
-              opacity={0.15}
-              side={THREE.DoubleSide}
-              roughness={0}
-              metalness={0.8}
-            />
-          </mesh>
-        </Float>
-      ))}
-    </group>
-  );
-}
-
-// Digital Flow - Structured particles
-function DigitalFlow() {
-  const count = 300;
-  const mesh = useRef<THREE.Points>(null);
-
-  const positions = useMemo(() => {
-    const pos = new Float32Array(count * 3);
-    for (let i = 0; i < count; i++) {
+    const positions = new Float32Array(300 * 3);
+    for (let i = 0; i < positions.length; i += 3) {
       const radius = 3 + Math.random() * 4;
       const angle = Math.random() * Math.PI * 2;
-      const y = (Math.random() - 0.5) * 10;
-
-      pos[i * 3] = Math.cos(angle) * radius;
-      pos[i * 3 + 1] = y;
-      pos[i * 3 + 2] = Math.sin(angle) * radius;
+      positions[i] = Math.cos(angle) * radius;
+      positions[i + 1] = (Math.random() - 0.5) * 10;
+      positions[i + 2] = Math.sin(angle) * radius;
     }
-    return pos;
+    const particleGeometry = new THREE.BufferGeometry();
+    particleGeometry.setAttribute("position", new THREE.BufferAttribute(positions, 3));
+    const particleMaterial = new THREE.PointsMaterial({
+      size: 0.03,
+      color: "#30d5c8",
+      transparent: true,
+      opacity: 0.4,
+    });
+    const particles = new THREE.Points(particleGeometry, particleMaterial);
+    scene.add(particles);
+
+    const timer = new THREE.Timer();
+    timer.connect(document);
+    const resize = () => {
+      const { clientWidth: width, clientHeight: height } = canvas;
+      if (!width || !height) return;
+      renderer.setPixelRatio(Math.min(1.5, Math.max(1, window.devicePixelRatio)));
+      renderer.setSize(width, height, false);
+      camera.aspect = width / height;
+      camera.updateProjectionMatrix();
+    };
+    const observer = new ResizeObserver(resize);
+    observer.observe(canvas);
+    resize();
+
+    const draw = (timestamp: number) => {
+      const elapsed = timer.update(timestamp).getElapsed();
+      prism.rotation.set(elapsed * 0.2, elapsed * 0.1, 0);
+      floatObject(prismFloat, prismPhase + elapsed / 2, 0.5, 0.1);
+      for (const { group, speed, phase } of shards) {
+        floatObject(group, phase + elapsed * speed / 4, 2, 0.2);
+      }
+      particles.rotation.y = elapsed * 0.1;
+      renderer.render(scene, camera);
+    };
+
+    setAnimationActive.current = (value) => {
+      if (value) timer.reset();
+      renderer.setAnimationLoop(value ? draw : null);
+    };
+
+    return () => {
+      setAnimationActive.current = null;
+      renderer.setAnimationLoop(null);
+      observer.disconnect();
+      timer.dispose();
+      prismGeometry.dispose();
+      shardGeometry.dispose();
+      particleGeometry.dispose();
+      prismMaterial.dispose();
+      for (const material of shardMaterials) material.dispose();
+      particleMaterial.dispose();
+      renderer.dispose();
+    };
   }, []);
 
-  useFrame((state) => {
-    if (mesh.current) {
-      mesh.current.rotation.y = state.clock.elapsedTime * 0.1;
-    }
-  });
+  useEffect(() => {
+    setAnimationActive.current?.(active);
+  }, [active]);
 
-  return (
-    <points ref={mesh}>
-      <bufferGeometry>
-        <bufferAttribute
-          attach="attributes-position"
-          count={count}
-          array={positions}
-          itemSize={3}
-        />
-      </bufferGeometry>
-      <pointsMaterial size={0.03} color="#30d5c8" transparent opacity={0.4} sizeAttenuation />
-    </points>
-  );
+  return <canvas ref={canvasRef} className="block size-full" aria-hidden="true" />;
 }
-
-const Scene3D = () => {
-  return (
-    <div className="absolute inset-0 z-0">
-      <Canvas 
-        camera={{ position: [0, 0, 6], fov: 45 }} 
-        gl={{ 
-          antialias: false, 
-          alpha: true,
-          powerPreference: "high-performance"
-        }}
-        dpr={[1, 1.5]}
-        performance={{ min: 0.5 }}
-      >
-        <fog attach="fog" args={['#050505', 5, 20]} />
-        <ambientLight intensity={0.5} />
-        <pointLight position={[10, 10, 10]} intensity={1} color="#30d5c8" />
-        <pointLight position={[-10, -10, -5]} intensity={0.5} color="#d4a028" />
-
-        <group position={[0, 0, 0]}>
-          <PrismCore />
-          <Shards />
-          <DigitalFlow />
-        </group>
-      </Canvas>
-    </div>
-  );
-};
-
-export default Scene3D;

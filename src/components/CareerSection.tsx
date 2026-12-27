@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
 import { Play, X, Volume2, VolumeOff, ChevronDown } from "lucide-react";
 import { useState, useRef, useEffect } from "react";
@@ -9,8 +10,9 @@ const projects = [
     category: "MOTION GRAPHICS",
     description: "A dynamic promotional showcase for a complex SaaS booking platform.",
     keyRole: "Built high-end motion graphics from wireframes, synchronized rhythmic transitions, and handled the full narrative pacing to make technical features feel exciting.",
-    video: "https://vimeo.com/1174273464", // Linked to your Vimeo account!
-    thumbnail: "/Portfolio_Video/Thumbnails/01.jpg", // Add high-res static images later
+    video: "https://res.cloudinary.com/deoz95woz/video/upload/v1798360014/01_Booking_Engine_d2_Motion_vxfbc6.mp4",
+    thumbnail: "https://res.cloudinary.com/deoz95woz/video/upload/so_1,w_640,h_360,c_fill,g_center,q_auto/v1798360014/01_Booking_Engine_d2_Motion_vxfbc6.jpg",
+    preview: "https://res.cloudinary.com/deoz95woz/video/upload/so_0,du_3,w_480,c_limit,q_auto:eco,ac_none/v1798360014/01_Booking_Engine_d2_Motion_vxfbc6.mp4",
     color: "primary",
   },
   {
@@ -19,37 +21,39 @@ const projects = [
     isVertical: true,
     description: "A festive promotional explainer for Brickfolio’s Global Property Expo 2025.",
     keyRole: "Blended visuals seamlessly with dynamic edits, rhythmic pacing, and energetic audio to build momentum and drive strong audience engagement.",
-    video: "https://vimeo.com/1174273695",
-    thumbnail: "/Portfolio_Video/Thumbnails/06.jpg",
+    video: "https://res.cloudinary.com/deoz95woz/video/upload/vc_h264,ac_aac,w_720,h_1280,c_limit,q_auto:good/v1798360076/06_Brickfolio_V1_chvuak.mp4",
+    thumbnail: "https://res.cloudinary.com/deoz95woz/video/upload/so_1,w_640,h_360,c_fill,g_center,q_auto/v1798360076/06_Brickfolio_V1_chvuak.jpg",
+    preview: "https://res.cloudinary.com/deoz95woz/video/upload/so_0,du_3,w_480,c_limit,q_auto:eco,ac_none/v1798360076/06_Brickfolio_V1_chvuak.mp4",
     color: "accent",
   },
   {
-    title: "MindLyft AI Admissions Promo",
+    title: "AI Skill Gap",
     category: "MOTION GRAPHICS",
     isVertical: true,
-    description: "MindLyft AI promo reel: Bridging the gap between college syllabus and hands-on engineering.",
-    keyRole: "Created 2D motion graphics, vector UI animations, and dynamic typography in After Effects, with presenter integration, editing, and sound design in Premiere Pro.",
-    video: "https://vimeo.com/1251030797",
-    thumbnail: "/Portfolio_Video/Thumbnails/08.jpg",
+    description: "An explainer about the AI skills gap.",
+    video: "https://res.cloudinary.com/deoz95woz/video/upload/v1798360522/AI_skill_gap_ctjoru.mp4",
+    thumbnail: "https://res.cloudinary.com/deoz95woz/video/upload/so_1,w_640,h_360,c_fill,g_center,q_auto/v1798360522/AI_skill_gap_ctjoru.jpg",
+    preview: "https://res.cloudinary.com/deoz95woz/video/upload/so_0,du_3,w_480,c_limit,q_auto:eco,ac_none/v1798360522/AI_skill_gap_ctjoru.mp4",
     color: "secondary",
   },
   {
-    title: "AI Mastery: Workshop Promo",
+    title: "Ad Edit",
     category: "VIDEO EDITING",
-    description: "Fast-paced promo with Pritam Nagrale, showcasing AI in business to drive workshop sign-ups.",
-    keyRole: "Handled end-to-end editing with fast cuts, bold motion graphics, and polished visuals to elevate the overall impact.",
-    video: "https://vimeo.com/1174274573",
-    thumbnail: "/Portfolio_Video/Thumbnails/12.jpg",
+    isVertical: false,
+    description: "An advertising edit from Rohit’s portfolio.",
+    video: "https://res.cloudinary.com/deoz95woz/video/upload/v1798360098/ad_09_s_u8b5et.mp4",
+    thumbnail: "https://res.cloudinary.com/deoz95woz/video/upload/so_1,w_640,h_360,c_fill,g_center,q_auto/v1798360098/ad_09_s_u8b5et.jpg",
+    preview: "https://res.cloudinary.com/deoz95woz/video/upload/so_0,du_3,w_480,c_limit,q_auto:eco,ac_none/v1798360098/ad_09_s_u8b5et.mp4",
     color: "accent",
   },
   {
-    title: "Build JARVIS with Claude",
+    title: "Claude AI to Blender",
     category: "MOTION GRAPHICS",
     isVertical: true,
-    description: "MindLyft AI reel: Build a custom AI assistant with Claude, GitHub, and ElevenLabs.",
-    keyRole: "Generated the motion graphics and UI animations with Claude AI (Opus) and voiceover in ElevenLabs, then edited the cuts, SFX, and sound design in Premiere Pro.",
-    video: "https://vimeo.com/1251030313",
-    thumbnail: "/Portfolio_Video/Thumbnails/08.jpg",
+    description: "A short walkthrough of turning prompts into 3D scenes by connecting Claude AI to Blender.",
+    video: "https://res.cloudinary.com/deoz95woz/video/upload/v1798360686/Turn_your_prompts_into_3D_scenes_by_connecting_Claude_AI_directly_to_Blender_in_under_40_seconds_tqaluv.mp4",
+    thumbnail: "https://res.cloudinary.com/deoz95woz/video/upload/so_1,w_640,h_360,c_fill,g_center,q_auto/v1798360686/Turn_your_prompts_into_3D_scenes_by_connecting_Claude_AI_directly_to_Blender_in_under_40_seconds_tqaluv.jpg",
+    preview: "https://res.cloudinary.com/deoz95woz/video/upload/so_0,du_3,w_480,c_limit,q_auto:eco,ac_none/v1798360686/Turn_your_prompts_into_3D_scenes_by_connecting_Claude_AI_directly_to_Blender_in_under_40_seconds_tqaluv.mp4",
     color: "secondary",
   },
   {
@@ -57,18 +61,19 @@ const projects = [
     category: "MOTION GRAPHICS",
     description: "A premium 2D motion design piece for a financial technology product.",
     keyRole: "Managed the 2D lighting, texturing, and camera movement to create a photorealistic reveal of a high-end metal card from basic 2D assets.",
-    video: "https://vimeo.com/1174273602",
-    thumbnail: "/Portfolio_Video/Thumbnails/03.jpg",
+    video: "https://res.cloudinary.com/deoz95woz/video/upload/v1774002066/03_card_1_Motion_umoki7.mp4",
+    thumbnail: "https://res.cloudinary.com/deoz95woz/video/upload/so_1,w_640,h_360,c_fill,g_center,q_auto/v1774002066/03_card_1_Motion_umoki7.jpg",
+    preview: "https://res.cloudinary.com/deoz95woz/video/upload/so_0,du_3,w_480,c_limit,q_auto:eco,ac_none/v1774002066/03_card_1_Motion_umoki7.mp4",
     color: "accent",
   },
   {
-    title: "Clothing Brand Reel",
+    title: "IMG 4713",
     category: "VIDEO EDITING",
     isVertical: true,
-    description: "Vibrant, beat-synced streetwear edit with rapid outfit swaps and high-energy transitions.",
-    keyRole: "Beat-mapped with sharp match-cuts, golden hour grading, and a triptych layout to create a punchy, high-end editorial feel.",
-    video: "https://vimeo.com/1174274620",
-    thumbnail: "/Portfolio_Video/Thumbnails/04.jpg",
+    description: "A vertical edit from Rohit’s portfolio.",
+    video: "https://res.cloudinary.com/deoz95woz/video/upload/v1798360132/04_IMG_4713_pwd7qi.mp4",
+    thumbnail: "https://res.cloudinary.com/deoz95woz/video/upload/so_1,w_640,h_360,c_fill,g_center,q_auto/v1798360132/04_IMG_4713_pwd7qi.jpg",
+    preview: "https://res.cloudinary.com/deoz95woz/video/upload/so_0,du_3,w_480,c_limit,q_auto:eco,ac_none/v1798360132/04_IMG_4713_pwd7qi.mp4",
     color: "primary",
   },
   {
@@ -76,37 +81,29 @@ const projects = [
     category: "VIDEO EDITING",
     description: "An informative video by NoBrokerage.com explaining freehold vs. leasehold properties.",
     keyRole: "Produced engaging, fast-paced content using motion graphics and B-roll while maintaining strong brand consistency.",
-    video: "https://vimeo.com/1174273634",
-    thumbnail: "/Portfolio_Video/Thumbnails/05.jpg",
+    video: "https://res.cloudinary.com/deoz95woz/video/upload/v1798360007/05_real_estate_bvhwsh.mp4",
+    thumbnail: "https://res.cloudinary.com/deoz95woz/video/upload/so_1,w_640,h_360,c_fill,g_center,q_auto/v1798360007/05_real_estate_bvhwsh.jpg",
+    preview: "https://res.cloudinary.com/deoz95woz/video/upload/so_0,du_3,w_480,c_limit,q_auto:eco,ac_none/v1798360007/05_real_estate_bvhwsh.mp4",
     color: "secondary",
   },
-  // {
-  //   title: "Awakening Journey",
-  //   category: "VIDEO EDITING",
-  //   isVertical: true,
-  //   description: "A high-energy event teaser for a spiritual workshop and retreat series.",
-  //   keyRole: "Performed cinematic color grading on raw vlog-style footage and implemented fast-paced rhythmic editing to build emotional momentum and audience engagement.",
-  //   video: "https://vimeo.com/1174273539",
-  //   thumbnail: "/Portfolio_Video/Thumbnails/02.jpg",
-  //   color: "secondary",
-  // },
   {
     title: "Indigestion Kit Product Ad",
     category: "VIDEO EDITING",
     description: "A professional commercial explainer for a digital healthcare product line.",
     keyRole: "Orchestrated the full post-production workflow, including detailed motion graphic call-outs, audio clean-up, and localized graphic text overlays.",
-    video: "https://vimeo.com/1174273751",
-    thumbnail: "/Portfolio_Video/Thumbnails/07.jpg",
+    video: "https://res.cloudinary.com/deoz95woz/video/upload/v1798359979/07_Dr.Priyanka_Indigestion-Kit_English__lwdblx.mp4",
+    thumbnail: "https://res.cloudinary.com/deoz95woz/video/upload/so_1,w_640,h_360,c_fill,g_center,q_auto/v1798359979/07_Dr.Priyanka_Indigestion-Kit_English__lwdblx.jpg",
+    preview: "https://res.cloudinary.com/deoz95woz/video/upload/so_0,du_3,w_480,c_limit,q_auto:eco,ac_none/v1798359979/07_Dr.Priyanka_Indigestion-Kit_English__lwdblx.mp4",
     color: "primary",
   },
   {
-    title: "Operations Masterclass Promo",
+    title: "Simplified Logos",
     category: "MOTION GRAPHICS",
     isVertical: true,
-    description: "A short-form video outlining a 5-step, 10-minute morning huddle to streamline business operations.",
-    keyRole: "Executed post-production by synchronizing animated captions with audio, integrating motion graphics, and pacing b-roll to optimize short-form engagement.",
-    video: "https://vimeo.com/1184816511",
-    thumbnail: "/Portfolio_Video/Thumbnails/09.jpg",
+    description: "A project featuring simplified logo designs.",
+    video: "https://res.cloudinary.com/deoz95woz/video/upload/v1798360607/09_Simplified_logos_RAW_V1_dbsm0v.mp4",
+    thumbnail: "https://res.cloudinary.com/deoz95woz/video/upload/so_1,w_640,h_360,c_fill,g_center,q_auto/v1798360607/09_Simplified_logos_RAW_V1_dbsm0v.jpg",
+    preview: "https://res.cloudinary.com/deoz95woz/video/upload/so_0,du_3,w_480,c_limit,q_auto:eco,ac_none/v1798360607/09_Simplified_logos_RAW_V1_dbsm0v.mp4",
     color: "accent",
   },
   {
@@ -115,27 +112,20 @@ const projects = [
     isVertical: true,
     description: "A pharmaceutical product advertisement designed for clarity and clinical trust.",
     keyRole: "Edited raw interview and B-roll footage into a coherent medical explainer, using clean motion overlays to highlight key performance data and benefits.",
-    video: "https://vimeo.com/1174274736",
-    thumbnail: "/Portfolio_Video/Thumbnails/10.jpg",
+    video: "https://res.cloudinary.com/deoz95woz/video/upload/v1798360557/Dr.Namita_Anoac-H_Constac__gcqbxd.mp4",
+    thumbnail: "https://res.cloudinary.com/deoz95woz/video/upload/so_1,w_640,h_360,c_fill,g_center,q_auto/v1798360557/Dr.Namita_Anoac-H_Constac__gcqbxd.jpg",
+    preview: "https://res.cloudinary.com/deoz95woz/video/upload/so_0,du_3,w_480,c_limit,q_auto:eco,ac_none/v1798360557/Dr.Namita_Anoac-H_Constac__gcqbxd.mp4",
     color: "primary",
   },
-  // {
-  //   title: "iThrive Certification Program",
-  //   category: "VIDEO EDITING",
-  //   description: "Promo for iThrive Academy & Research Centre showcases their Functional Nutrition Certification.",
-  //   keyRole: "Transformed a technical health topic into an engaging story through dynamic pacing, clean motion graphics, strategic B-roll, professional color grading, and polished audio.",
-  //   video: "https://vimeo.com/1174274684",
-  //   thumbnail: "/Portfolio_Video/Thumbnails/11.jpg",
-  //   color: "secondary",
-  // },
   {
     title: "OhBeauty Promo",
     category: "VIDEO EDITING",
     isVertical: true,
     description: "A social media short showcasing the brand’s mobile interface, key beauty categories, and discounts.",
     keyRole: "Crafted a fast-paced vlog-style edit with dynamic overlays, smooth UI visuals, refined color grading, and balanced sound for an engaging promo.",
-    video: "https://vimeo.com/1174274502",
-    thumbnail: "/Portfolio_Video/Thumbnails/08.jpg",
+    video: "https://res.cloudinary.com/deoz95woz/video/upload/v1798360104/08_Makeup_Short_EDIT_ofbmxz.mp4",
+    thumbnail: "https://res.cloudinary.com/deoz95woz/video/upload/so_1,w_640,h_360,c_fill,g_center,q_auto/v1798360104/08_Makeup_Short_EDIT_ofbmxz.jpg",
+    preview: "https://res.cloudinary.com/deoz95woz/video/upload/so_0,du_3,w_480,c_limit,q_auto:eco,ac_none/v1798360104/08_Makeup_Short_EDIT_ofbmxz.mp4",
     color: "secondary",
   }
 ];
@@ -169,36 +159,31 @@ const CareerSection = ({ onModalToggle }: CareerSectionProps) => {
     }, 3000); // Hide after 3 seconds of idle
   };
 
-  useEffect(() => {
-    if (maximizedProject !== null) {
-      resetControlsTimer();
-      // Small delay to ensure modal is mounted and avoid interaction bit expiry issues
-      const timer = setTimeout(() => {
-        setModalVideoPlaying(true);
-      }, 400);
-      return () => {
-        clearTimeout(timer);
-        if (controlsTimeoutRef.current) clearTimeout(controlsTimeoutRef.current);
-      };
-    } else {
-      setModalVideoPlaying(false);
-      setIsMuted(false); // Reset mute state when closing modal
-      setShowControls(true);
-    }
-  }, [maximizedProject]);
-
-  // Helper to extract Vimeo ID and thumbnail
-  const getVimeoThumbnail = (url: string) => {
-    const match = url.match(/vimeo\.com\/(\d+)/);
-    const id = match ? match[1] : null;
-    return id ? `https://vumbnail.com/${id}.jpg` : "/placeholder.jpg";
+  const openProject = (index: number) => {
+    setMaximizedProject(index);
+    setHoveredIndex(null);
+    resetControlsTimer();
   };
 
-  // Helper to check if it's a Vimeo link
-  const isVimeo = (url: string) => url.includes("vimeo.com");
+  const closeProject = () => {
+    setMaximizedProject(null);
+    setModalVideoPlaying(false);
+    setIsMuted(false);
+    setShowControls(true);
+  };
+
+  useEffect(() => {
+    if (maximizedProject === null) return;
+    // Wait for the player to mount before attempting playback.
+    const timer = setTimeout(() => setModalVideoPlaying(true), 400);
+    return () => {
+      clearTimeout(timer);
+      if (controlsTimeoutRef.current) clearTimeout(controlsTimeoutRef.current);
+    };
+  }, [maximizedProject]);
 
   return (
-    <section id="career" className="pt-8 pb-24 md:pt-16 md:pb-22 px-6 md:px-12 lg:px-20 relative scroll-mt-20">
+    <section id="career" className="pt-8 pb-24 md:pt-16 px-6 md:px-12 lg:px-20 relative scroll-mt-20">
       <div className="max-w-7xl mx-auto">
         <motion.div
           initial={{ opacity: 0, y: 60 }}
@@ -217,7 +202,7 @@ const CareerSection = ({ onModalToggle }: CareerSectionProps) => {
         </motion.div>
 
         <div className="relative">
-          <div className={`grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 transition-all duration-1000 ease-in-out ${!showAll ? 'max-h-[2150px] md:max-h-[1650px] lg:max-h-[1120px] overflow-hidden' : 'max-h-[10000px]'}`}>
+          <div className={`project-grid grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 transition-all duration-1000 ease-in-out ${!showAll ? 'max-h-[2150px] md:max-h-[1650px] lg:max-h-[1120px] overflow-hidden' : 'max-h-[10000px]'}`}>
             {projects.map((project, i) => (
               <motion.div
                 key={project.title}
@@ -226,10 +211,7 @@ const CareerSection = ({ onModalToggle }: CareerSectionProps) => {
                 viewport={{ once: true, amount: 0.2 }}
                 transition={{ delay: i * 0.05, duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
                 className="group relative rounded-2xl overflow-hidden border-glow bg-card/30 hover-glow flex flex-col cursor-pointer"
-                onClick={() => {
-                  setMaximizedProject(i);
-                  setHoveredIndex(null); // Clear hover on click for mobile
-                }}
+                onClick={() => openProject(i)}
                 onMouseEnter={() => {
                   if (maximizedProject === null) setHoveredIndex(i);
                 }}
@@ -237,51 +219,25 @@ const CareerSection = ({ onModalToggle }: CareerSectionProps) => {
               >
                 {/* Video embed area */}
                 <div className="aspect-video bg-muted/20 relative overflow-hidden group/video-card shrink-0">
-                  {/* 
-                    PERFORMANCE OPTIMIZATION:
-                    - Show a static placeholder while not hovering to avoid loading 12 video connections/iframes.
-                    - For Vimeo, we'd ideally fetch a thumbnail from their API, but for now we'll use a local fallback or high-res image.
-                  */}
+                  {/* Cloudinary previews use a short, muted clip instead of the full video. */}
                   <div className="absolute inset-0 z-0 bg-black/40 group-hover/video-card:bg-black/10 transition-colors duration-500" />
 
                   {hoveredIndex === i ? (
-                    isVimeo(project.video) ? (
-                      <div className="absolute inset-0 w-full h-full pointer-events-none">
-                        <ReactPlayer
-                          src={project.video}
-                          playing={true}
-                          muted={true}
-                          loop={true}
-                          playsInline={true}
-                          width="100%"
-                          height="100%"
-                          style={{ position: 'absolute', top: 0, left: 0, objectFit: 'cover' }}
-                          config={{
-                            vimeo: {
-                              background: true,
-                              transparent: false,
-                              dnt: true,
-                            }
-                          }}
-                        />
-                      </div>
-                    ) : (
-                      <video
-                        src={`${project.video}#t=0.5`}
-                        className="absolute inset-0 w-full h-full object-cover transition-all duration-700 blur-[0px] group-hover/video-card:blur-0 scale-100 group-hover/video-card:scale-105"
-                        preload="metadata"
-                        autoPlay
-                        muted
-                        loop
-                        playsInline
-                      />
-                    )
+                    <video
+                      src={project.preview}
+                      className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover/video-card:scale-105"
+                      preload="metadata"
+                      autoPlay
+                      muted
+                      loop
+                      playsInline
+                    />
                   ) : (
-                    // Static Thumbnail view (Fallback to metadata frame if no image)
-                    // Static Thumbnail view (Fallback to vumbnail for vimeo or local thumbnail)
-                    <img
-                      src={isVimeo(project.video) ? getVimeoThumbnail(project.video) : project.thumbnail}
+                    <Image
+                      src={project.thumbnail}
                       alt={project.title}
+                      fill
+                      unoptimized
                       className="absolute inset-0 w-full h-full object-cover opacity-60 grayscale-[40%] group-hover/video-card:opacity-100 group-hover/video-card:grayscale-0 transition-all duration-700"
                     />
                   )}
@@ -311,12 +267,12 @@ const CareerSection = ({ onModalToggle }: CareerSectionProps) => {
                       {project.description}
                     </p>
 
-                    <div className="pt-4 border-t border-white/5">
-                      <p className="text-[11px] text-primary font-bold uppercase tracking-widest mb-1 opacity-80">Key Impact</p>
-                      <p className="text-xs md:text-[13px] text-foreground/90 leading-relaxed font-medium">
-                        {project.keyRole}
-                      </p>
-                    </div>
+                    {project.keyRole && (
+                      <div className="pt-4 border-t border-white/5">
+                        <p className="text-[11px] text-primary font-bold uppercase tracking-widest mb-1 opacity-80">Key Impact</p>
+                        <p className="text-xs md:text-[13px] text-foreground/90 leading-relaxed font-medium">{project.keyRole}</p>
+                      </div>
+                    )}
                   </div>
                 </div>
               </motion.div>
@@ -324,7 +280,7 @@ const CareerSection = ({ onModalToggle }: CareerSectionProps) => {
           </div>
 
           {!showAll && (
-            <div className="absolute bottom-0 left-0 right-0 h-48 bg-gradient-to-t from-background via-background/90 to-transparent flex items-end justify-center pb-8 z-20 pointer-events-none">
+            <div className="project-expand absolute bottom-0 left-0 right-0 h-48 bg-gradient-to-t from-background via-background/90 to-transparent flex items-end justify-center pb-8 z-20 pointer-events-none">
               <motion.button
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
@@ -349,14 +305,14 @@ const CareerSection = ({ onModalToggle }: CareerSectionProps) => {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             className="fixed inset-0 z-[100] flex items-center justify-center bg-black/90 backdrop-blur-lg p-4 md:p-10"
-            onClick={() => setMaximizedProject(null)}
+            onClick={closeProject}
           >
             <motion.div
               initial={{ scale: 0.95, opacity: 0, y: 20 }}
               animate={{ scale: 1, opacity: 1, y: 0 }}
               exit={{ scale: 0.95, opacity: 0, y: 20 }}
               transition={{ type: "spring", stiffness: 300, damping: 30 }}
-              className={`relative ${projects[maximizedProject].isVertical ? 'h-[90vh] aspect-[9/16]' : 'w-full max-w-6xl aspect-video'} bg-black rounded-3xl overflow-hidden shadow-[0_0_50px_rgba(48,217,237,0.2)]`}
+              className={`relative ${projects[maximizedProject].isVertical ? 'aspect-[9/16] w-[min(100%,50.625dvh)]' : 'w-full max-w-6xl aspect-video'} bg-black rounded-3xl overflow-hidden shadow-[0_0_50px_rgba(48,217,237,0.2)]`}
               onClick={(e) => {
                 e.stopPropagation();
                 resetControlsTimer();
@@ -373,17 +329,7 @@ const CareerSection = ({ onModalToggle }: CareerSectionProps) => {
                   muted={isMuted}
                   width="100%"
                   height="100%"
-                  style={{ borderRadius: '1.5rem', overflow: 'hidden' }}
-                  config={{
-                    vimeo: {
-                      autopause: false,
-                      dnt: true,
-                      color: "30D9ED",
-                    }
-                  }}
-                  onReady={() => {
-                    if (modalVideoPlaying) setModalVideoPlaying(true);
-                  }}
+                  style={{ width: '100%', height: '100%', objectFit: 'contain', borderRadius: '1.5rem', overflow: 'hidden' }}
                   onPlay={() => {
                     setModalVideoPlaying(true);
                     resetControlsTimer();
@@ -395,7 +341,7 @@ const CareerSection = ({ onModalToggle }: CareerSectionProps) => {
                   onStart={resetControlsTimer}
                 />
 
-                {/* Invisible Interaction Layer for Mobile/Desktop to catch events that the iframe swallows */}
+                {/* Leave the native controls unobstructed while allowing center-tap playback. */}
                 <div
                   className="absolute inset-0 z-20 cursor-pointer"
                   style={{ bottom: "60px" }} // Leave the bottom area (playing bar) interactive for the native player
@@ -457,7 +403,7 @@ const CareerSection = ({ onModalToggle }: CareerSectionProps) => {
                 transition={{ duration: 0.3 }}
                 onClick={(e) => {
                   e.stopPropagation();
-                  setMaximizedProject(null);
+                  closeProject();
                 }}
                 className="absolute top-6 right-11 z-30 w-12 h-12 flex items-center justify-center rounded-full bg-black/40 text-white border border-white/10 hover:bg-primary hover:border-primary transition-all group active:scale-95 backdrop-blur-md"
               >

@@ -1,16 +1,26 @@
-import { memo } from "react";
-import { motion } from "framer-motion";
-import { Mail, MapPin, Phone, Instagram, Linkedin, ArrowUpRight } from "lucide-react";
+import * as motion from "framer-motion/client";
+import { Mail, MapPin, Phone, ArrowUpRight, createLucideIcon } from "lucide-react";
 
-const ContactSection = memo(() => {
+import ContactDialog from "@/components/ContactDialog";
+import { portfolioContactEmail } from "@/lib/contact";
+
+// Preserve the original outlines, which Lucide no longer ships in v1.
+const Instagram = createLucideIcon("Instagram", [
+  ["rect", { width: "20", height: "20", x: "2", y: "2", rx: "5", ry: "5", key: "frame" }],
+  ["path", { d: "M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z", key: "lens" }],
+  ["line", { x1: "17.5", x2: "17.51", y1: "6.5", y2: "6.5", key: "flash" }],
+]);
+
+const Linkedin = createLucideIcon("Linkedin", [
+  ["path", { d: "M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z", key: "letter-n" }],
+  ["rect", { width: "4", height: "12", x: "2", y: "9", key: "letter-i" }],
+  ["circle", { cx: "4", cy: "4", r: "2", key: "dot" }],
+]);
+
+const contactLinkClass = "flex w-full items-center justify-between p-4 rounded-2xl hover:bg-white/5 border border-transparent hover:border-white/10 transition-all duration-300 group/item";
+
+export default function ContactSection() {
   const contactInfo = [
-    {
-      icon: Mail,
-      text: "rohityadav3042@gmail.com",
-      label: "Email",
-      href: "mailto:rohityadav3042@gmail.com",
-      description: "Send me a message anytime"
-    },
     {
       icon: Phone,
       text: "+91 93596 33669",
@@ -41,9 +51,9 @@ const ContactSection = memo(() => {
           transition={{ duration: 0.6, ease: "easeOut" }}
           className="mb-12 text-center will-change-transform"
         >
-          <p className="text-[12px] tracking-[0.3em] text-primary mb-2 font-accent uppercase">06 — CONTACT</p>
+          <p className="text-[12px] tracking-[0.3em] text-primary mb-2 font-accent uppercase">07 — CONTACT</p>
           <h2 className="text-4xl md:text-5xl font-display font-bold">
-            Let's <span className="text-gradient">Connect</span>
+            Let&apos;s <span className="text-gradient">Connect</span>
           </h2>
           <motion.p
             initial={{ opacity: 0 }}
@@ -51,7 +61,7 @@ const ContactSection = memo(() => {
             transition={{ delay: 0.4, duration: 1 }}
             className="text-muted-foreground text-lg mt-5 max-w-2xl mx-auto leading-relaxed"
           >
-            Ready to bring your vision to life? Whether it's a film, commercial, or digital content — I'm just a message away.
+            Ready to bring your vision to life? Whether it&apos;s a film, commercial, or digital content — I&apos;m just a message away.
           </motion.p>
         </motion.div>
 
@@ -71,13 +81,25 @@ const ContactSection = memo(() => {
                 <div className="lg:pr-6 space-y-8">
 
                   <div className="space-y-1">
+                    <ContactDialog className={contactLinkClass}>
+                      <span className="flex min-w-0 items-center gap-3">
+                        <span className="flex size-12 shrink-0 items-center justify-center rounded-xl bg-primary/10 transition-all duration-500 group-hover/item:bg-primary group-hover/item:text-white">
+                          <Mail size={20} aria-hidden="true" />
+                        </span>
+                        <span className="min-w-0 text-left">
+                          <span className="block text-[10px] font-bold uppercase tracking-widest text-accent">Email me</span>
+                          <span className="block break-all text-sm font-medium text-foreground transition-colors group-hover/item:text-primary md:text-base">{portfolioContactEmail}</span>
+                        </span>
+                      </span>
+                      <ArrowUpRight size={18} aria-hidden="true" className="ml-2 mr-2 shrink-0 text-primary opacity-0 transition-opacity group-hover/item:opacity-100 group-focus-visible/item:opacity-100" />
+                    </ContactDialog>
                     {contactInfo.map((item) => (
                       <a
                         key={item.label}
                         href={item.href}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="flex items-center justify-between p-4 rounded-2xl hover:bg-white/5 border border-transparent hover:border-white/10 transition-all duration-300 group/item"
+                        className={contactLinkClass}
                       >
                         <div className="flex items-center gap-3">
                           <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center group-hover/item:bg-primary group-hover/item:text-white transition-all duration-500">
@@ -126,7 +148,7 @@ const ContactSection = memo(() => {
                   <div className="w-full max-w-sm pt-1">
                     <div className="p-6 rounded-3xl bg-primary/5 border border-primary/10 space-y-4">
                       <p className="text-sm italic text-foreground/80 leading-relaxed">
-                        "Your creativity is the real special effect."
+                        &quot;Your creativity is the real special effect.&quot;
                       </p>
                       <div className="h-px w-20 bg-primary/30 mx-auto" />
                     </div>
@@ -152,6 +174,4 @@ const ContactSection = memo(() => {
       </div>
     </section>
   );
-});
-
-export default ContactSection;
+}

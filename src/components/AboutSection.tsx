@@ -1,10 +1,12 @@
-import { motion } from "framer-motion";
-import { Film, Wand2, Layers } from "lucide-react";
-import profileImg from "@/assets/profile.png";
+import Image from "next/image";
+import * as motion from "framer-motion/client";
+import { Film, Wand2, Layers, Sparkles } from "lucide-react";
+import { portfolioImages } from "@/lib/media";
 
 const specialties = [
   { icon: Film, title: "Video Editing", desc: "Cinematic storytelling through precision cuts, color grading, and seamless transitions." },
   { icon: Wand2, title: "Motion Graphics", desc: "Dynamic visual communication with animated typography, infographics, and title sequences." },
+  { icon: Sparkles, title: "AI Video & Generative AI", desc: "Video generation, AI-assisted workflows, and visual synthesis with Kling AI, Veo, Claude, and Seedance." },
   { icon: Layers, title: "VFX Compositing", desc: "Seamless integration of CGI elements with live-action footage for photorealistic results." },
 ];
 
@@ -27,8 +29,11 @@ const AboutSection = () => {
             {/* Image Container */}
             <div className="w-48 h-48 md:w-64 md:h-64 rounded-full p-[2px] bg-gradient-to-tr from-primary via-white/30 to-secondary relative z-10">
               <div className="w-full h-full rounded-full overflow-hidden border-4 border-background">
-                <img
-                  src={profileImg}
+                <Image
+                  src={portfolioImages.portrait.url}
+                  width={portfolioImages.portrait.width}
+                  height={portfolioImages.portrait.height}
+                  unoptimized
                   alt="Rohit Yadav - Visual Artist"
                   loading="lazy"
                   className="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-700"
@@ -55,36 +60,17 @@ const AboutSection = () => {
           </motion.div>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-10 w-full">
-          {specialties.map((item, i) => (
-            <motion.div
-              key={item.title}
-              initial={{
-                opacity: 0,
-                y: 40
-              }}
-              whileInView={{
-                opacity: 1,
-                y: 0
-              }}
-              viewport={{ once: true, amount: 0.2 }}
-              transition={{
-                duration: 0.8,
-                ease: [0.16, 1, 0.3, 1],
-                delay: i * 0.1
-              }}
-              className="h-full"
-            >
-              <div className="group p-6 rounded-xl border-glow bg-card/40 hover-glow cursor-default h-full flex flex-col">
-                <div className="w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center mb-5 group-hover:bg-primary/20 transition-colors shrink-0">
-                  <item.icon className="text-primary" size={22} />
-                </div>
-                <h3 className="font-display font-semibold text-lg mb-3">{item.title}</h3>
-                <p className="text-sm text-muted-foreground leading-relaxed flex-grow">{item.desc}</p>
-              </div>
-            </motion.div>
+        <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4" aria-label="Creative specialties">
+          {specialties.map(({ icon: Icon, title, desc }) => (
+            <li key={title} className="specialty-card">
+              <span className="mb-4 flex size-11 items-center justify-center rounded-xl bg-primary/10 text-primary">
+                <Icon aria-hidden="true" size={21} />
+              </span>
+              <h3 className="mb-2.5 font-display text-lg font-bold leading-snug">{title}</h3>
+              <p className="text-sm leading-relaxed text-foreground/75">{desc}</p>
+            </li>
           ))}
-        </div>
+        </ul>
       </div>
     </section>
   );

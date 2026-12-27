@@ -13,7 +13,7 @@ const PixelParticle = ({ x, y, delay, color }: { x: number; y: number; delay: nu
     initial={{ x: 0, y: 0, opacity: 1, scale: 2 }}
     animate={{
       x,
-      y: y + (Math.random() * 50),
+      y,
       opacity: 0,
       scale: 0,
     }}
@@ -43,6 +43,12 @@ const GhostImpact = ({ word, className, isVisual = false }: { word: string; clas
   const color1 = isVisual ? "#00f2ff" : "var(--primary)";
   const color2 = isVisual ? "#ff00ea" : "var(--accent)";
 
+  const [particles] = useState(() => Array.from({ length: 3 }, () => ({
+    x: (Math.random() - 0.5) * 200,
+    y: Math.random() * 20 + Math.random() * 50,
+    delay: Math.random() * 0.05,
+  })));
+
   return (
     <div className="absolute inset-0 pointer-events-none flex items-center justify-center">
       {/* Chromatic Aberration Echos */}
@@ -61,33 +67,17 @@ const GhostImpact = ({ word, className, isVisual = false }: { word: string; clas
       />
 
       {/* Digital Pixel Scatter - Reduced count for performance */}
-      {Array.from({ length: 3 }).map((_, i) => {
-        const x = (Math.random() - 0.5) * 200;
-        const y = Math.random() * 20;
-        return (
-          <PixelParticle
-            key={i}
-            x={x}
-            y={y}
-            delay={Math.random() * 0.05}
-            color={i % 2 === 0 ? color1 : color2}
-          />
-        );
-      })}
+      {particles.map((particle, i) => (
+        <PixelParticle key={i} {...particle} color={i % 2 === 0 ? color1 : color2} />
+      ))}
     </div>
   );
 };
 
-const FallingWord = ({ word, delay, className, isInView, intenseDust = false }: { word: string; delay: number; className?: string; isInView: boolean; intenseDust?: boolean }) => {
+const FallingWord = ({ word, delay, className, isInView }: { word: string; delay: number; className?: string; isInView: boolean }) => {
   const [showImpact, setShowImpact] = useState(false);
   const isVisual = word === "VISUAL";
   const isArtist = word === "ARTIST";
-
-  useEffect(() => {
-    if (!isInView) {
-      setShowImpact(false);
-    }
-  }, [isInView]);
 
   return (
     <div className="relative inline-block px-12 md:px-10">
@@ -110,7 +100,7 @@ const FallingWord = ({ word, delay, className, isInView, intenseDust = false }: 
           mass: 0.8
         }}
         onAnimationComplete={(definition) => {
-          if ((definition as any).y === 0 && isInView) {
+          if (typeof definition === "object" && "y" in definition && definition.y === 0 && isInView) {
             setShowImpact(true);
           }
         }}
@@ -128,12 +118,9 @@ const LeaningMan = ({ isInView }: { isInView: boolean }) => {
   const [isVisible, setIsVisible] = useState(false);
 
   useEffect(() => {
-    if (isInView) {
-      const timer = setTimeout(() => setIsVisible(true), 3500);
-      return () => clearTimeout(timer);
-    } else {
-      setIsVisible(false);
-    }
+    if (!isInView) return;
+    const timer = setTimeout(() => setIsVisible(true), 3500);
+    return () => clearTimeout(timer);
   }, [isInView]);
 
   return isVisible ? (
@@ -266,7 +253,7 @@ const HeroSection = () => {
         <h1 className="flex flex-col items-center text-4xl md:text-7xl lg:text-8lg font-papyrus tracking-[0.1em] mb-8">
           <FallingWord word="CREATIVE" delay={1} isInView={isInView} />
           <FallingWord word="VISUAL" delay={1.8} className="text-gradient py-2" isInView={isInView} />
-          <FallingWord word="ARTIST" delay={2.6} intenseDust={true} isInView={isInView} />
+          <FallingWord word="ARTIST" delay={2.6} isInView={isInView} />
         </h1>
 
         {/* Animated roles */}

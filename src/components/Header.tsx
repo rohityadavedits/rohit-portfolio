@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Menu, X, Download } from "lucide-react";
-import resumePdf from "../assets/rohit_resume.pdf";
+const resumePdf = "https://res.cloudinary.com/deoz95woz/raw/upload/fl_attachment/v1798360790/rohit-portfolio/classic/136b2a452c7e/Resume.pdf";
 
 const navItems = [
   { label: "HOME", href: "#home" },

@@ -35,3 +35,9 @@ dist-ssr
 
 # Large Media
 public/Portfolio_Video/
+
+# Next.js
+.next/
+out/
+next-env.d.ts
+*.tsbuildinfo

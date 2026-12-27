@@ -1,6 +1,6 @@
-import { motion, AnimatePresence } from "framer-motion";
-import { Briefcase, Building2, ChevronRight } from "lucide-react";
-import { useState } from "react";
+import Image from "next/image";
+import { ChevronDown, Clapperboard } from "lucide-react";
+import { portfolioImages } from "@/lib/media";
 
 const experiences = [
   {
@@ -19,6 +19,8 @@ const experiences = [
     year: "Feb 2025 - Aug 2025",
     role: "Video Editor Intern",
     company: "Yellow Shutter Media, Pune",
+    logo: portfolioImages.yellowShutter,
+    logoStyle: "experience-logo--yellow-shutter",
     description: "6-month paid internship focused on professional video editing workflows and media production.",
     achievements: [
       "Demonstrated expertise in editing promotional videos, documentaries, and commercials for clients",
@@ -31,6 +33,8 @@ const experiences = [
     year: "Oct 2025 - Sept 2025",
     role: "Video Editor & Motion Graphic Designer",
     company: "Innothoughts Systems Pvt Ltd, Pune",
+    logo: portfolioImages.innothoughts,
+    logoStyle: "experience-logo--innothoughts",
     description: "Full-time role managing video production and dynamic motion graphics for diverse digital platforms.",
     achievements: [
       "Edited promotional videos, commercials, social media content, YouTube videos, short films and corporate presentations",
@@ -43,6 +47,9 @@ const experiences = [
     year: "Sept 2025 - Present",
     role: "Video Editor & AI Content Creator",
     company: "MindLyft AI, Pune",
+    logo: portfolioImages.mindlyft,
+    logoStyle: "experience-logo--mindlyft",
+    featured: true,
     description: "Role managing diverse video production, educational content editing, and generative AI video creation for digital and social media platforms.",
     achievements: [
       "Edited podcasts, lectures, explainer videos, and educational content alongside social media AI videos",
@@ -53,111 +60,48 @@ const experiences = [
   },
 ];
 
-const ExperienceSection = () => {
-  const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
-
+export default function ExperienceSection() {
   return (
-    <section id="experience" className="pt-8 pb-24 md:pt-16 md:pb-16 px-6 md:px-12 lg:px-20 relative scroll-mt-20">
-      <div className="max-w-7xl mx-auto">
-        <motion.div
-          initial={{ opacity: 0, y: 60 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: false, amount: 0.4 }}
-          transition={{ type: "spring", stiffness: 100, damping: 20, delay: 0.1 }}
-          className="mb-1"
-        >
-          <p className="text-[12px] tracking-[0.3em] text-primary mb-2 font-accent">04 — PROFESSIONAL EXPERIENCE</p>
-          <h2 className="text-4xl md:text-5xl font-display font-bold">
-            Experience <span className="text-gradient">Timeline</span>
-          </h2>
-        </motion.div>
+    <section id="experience" aria-labelledby="experience-heading" className="reference-scene relative isolate scroll-mt-20 px-6 py-14 md:px-12 md:py-20 lg:px-20">
+      <div className="reference-diamond reference-diamond--timeline" aria-hidden="true" />
+      <div className="relative mx-auto max-w-6xl">
+        <p className="reference-kicker">04 — Professional Experience</p>
+        <h2 id="experience-heading" className="mb-8 font-display text-4xl font-bold tracking-tight md:mb-10 md:text-5xl">
+          Experience <span className="reference-gradient">Timeline</span>
+        </h2>
 
-        {/* Horizontal timeline */}
-        <div className="relative pt-16 md:pt-15">
-          {/* Animated Horizontal Line - Desktop Only */}
-          <motion.div
-            initial={{ scaleX: 0, opacity: 0 }}
-            whileInView={{ scaleX: 1, opacity: 1 }}
-            viewport={{ once: false, amount: 0.5 }}
-            transition={{ duration: 1.8, ease: [0.22, 1, 0.36, 1], delay: 0.1 }}
-            className="absolute top-[88px] md:top-[87px] left-0 right-0 h-px bg-gradient-to-r from-transparent via-primary/40 to-transparent origin-left z-0 hidden md:block"
-          />
+        <ol className="experience-track">
+          {experiences.map((item) => (
+            <li key={item.company} className="experience-entry">
+              <div className={`experience-badge ${item.featured ? "experience-badge--violet" : ""}`} aria-hidden="true">
+                {item.logo ? (
+                  <span className={`experience-logo ${item.logoStyle}`}>
+                    <Image src={item.logo} alt="" width={480} height={480} unoptimized />
+                  </span>
+                ) : (
+                  <Clapperboard size={29} className="text-secondary" strokeWidth={1.65} />
+                )}
+              </div>
 
-          {/* Animated Vertical Line - Mobile Only */}
-          <motion.div
-            initial={{ scaleY: 0, opacity: 0 }}
-            whileInView={{ scaleY: 1, opacity: 1 }}
-            viewport={{ once: false, amount: 0.1 }}
-            transition={{ duration: 1.8, ease: [0.22, 1, 0.36, 1], delay: 0.1 }}
-            className="absolute left-6 top-0 bottom-12 w-px bg-gradient-to-b from-transparent via-primary/40 to-transparent origin-top z-0 block md:hidden"
-          />
-
-          <div className="flex flex-col-reverse md:flex-row md:flex-nowrap justify-center md:gap-x-4 lg:gap-x-6 gap-y-0 md:gap-y-10 pb-8 scrollbar-hide" style={{ scrollbarWidth: "none" }}>
-            {experiences.map((item, i) => (
-              <motion.div
-                key={i}
-                initial={{ opacity: 0, x: -20 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: false, amount: 0.2 }}
-                transition={{ delay: 0.4 + (i * 0.1), duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-                className="w-full md:flex-1 md:min-w-0 md:max-w-[300px] relative pt-0 pb-12 md:pt-12 px-2 pl-12 md:pl-2 text-left md:text-center group"
-                onMouseEnter={() => setHoveredIndex(i)}
-                onMouseLeave={() => setHoveredIndex(null)}
-              >
-                {/* Achievement Box / Tooltip */}
-                <AnimatePresence>
-                  {hoveredIndex === i && (
-                    <motion.div
-                      initial={{ opacity: 0, y: 10, scale: 0.95, x: "-50%" }}
-                      animate={{ opacity: 1, y: 0, scale: 1, x: "-50%" }}
-                      exit={{ opacity: 0, y: 10, scale: 0.95, x: "-50%" }}
-                      transition={{ duration: 0.2 }}
-                      style={{ left: "50%" }}
-                      className="absolute bottom-full mb-6 w-[calc(100vw-3rem)] max-w-72 p-4 rounded-xl bg-card/95 backdrop-blur-md border border-primary/30 shadow-2xl z-20 pointer-events-none"
-                    >
-                      <div className="text-left space-y-2">
-                        <p className="text-[10px] font-bold text-primary mb-2 uppercase tracking-wider">Key Contributions:</p>
-                        {item.achievements.map((achievement, idx) => (
-                          <div key={idx} className="flex gap-2 items-start">
-                            <ChevronRight size={12} className="text-primary mt-1 flex-shrink-0" />
-                            <p className="text-[10px] text-foreground font-medium leading-tight">{achievement}</p>
-                          </div>
-                        ))}
-                      </div>
-                      {/* Arrow */}
-                      <div className="absolute top-full left-1/2 -translate-x-1/2 border-8 border-transparent border-t-card/95" />
-                    </motion.div>
-                  )}
-                </AnimatePresence>
-
-                {/* Node */}
-                <motion.div
-                  initial={{ scale: 0, opacity: 0, x: "-50%", y: 0 }}
-                  whileInView={{ scale: 1, opacity: 1, x: "-50%", y: 0 }}
-                  viewport={{ once: false }}
-                  transition={{ delay: 0.4 + (i * 0.2), duration: 0.5, ease: "backOut" }}
-                  style={{ left: "var(--node-left, 50%)" }}
-                  className="absolute top-0 md:top-[14px] [--node-left:24px] md:[--node-left:50%] w-5 h-5 rounded-full border-2 border-primary/50 bg-background flex items-center justify-center group-hover:border-primary group-hover:shadow-[0_0_15px_hsl(185_80%_55%/0.4)] transition-all duration-300 z-10"
-                >
-                  <div className="w-2 h-2 rounded-full bg-primary/60 group-hover:bg-primary transition-colors" />
-                </motion.div>
-
-                <span className="text-primary text-sm font-display font-bold cursor-default">{item.year}</span>
-                <div className="mt-2 flex md:justify-center">
-                  <Building2 size={16} className="text-secondary" />
-                </div>
-                <h4 className="font-display font-semibold text-sm mt-2 leading-tight group-hover:text-primary transition-colors cursor-default">{item.role}</h4>
-                <p className="text-xs text-muted-foreground/100 mt-1 font-bold">{item.company}</p>
-                <p className="text-[10px] text-muted-foreground/80 mt-1 leading-relaxed max-w-[250px] mx-auto">
-                  {item.description}
-                </p>
-              </motion.div>
-            ))}
-          </div>
-        </div>
+              <div className="min-w-0">
+                <p className="text-xs font-bold text-primary">{item.year}</p>
+                <h3 className="mt-1.5 font-display text-sm font-bold leading-snug">{item.role}</h3>
+                <p className="mt-1 text-xs text-foreground/80">{item.company}</p>
+                <p className="mt-2 max-w-[33ch] text-xs leading-relaxed text-foreground/65 md:mx-auto">{item.description}</p>
+                <details name="experience-contributions" className="group/contributions mt-2.5 text-left">
+                  <summary className="mx-auto flex w-fit cursor-pointer list-none items-center gap-1 rounded text-[11px] font-semibold text-primary/90 transition-colors hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary max-md:mx-0 [&::-webkit-details-marker]:hidden">
+                    Key contributions
+                    <ChevronDown aria-hidden="true" size={12} className="transition-transform group-open/contributions:rotate-180 motion-reduce:transition-none" />
+                  </summary>
+                  <ul className="mt-2 space-y-1.5 rounded-xl border border-primary/15 bg-background/85 py-3 pl-6 pr-3 text-xs leading-relaxed text-foreground/80 list-disc marker:text-primary">
+                    {item.achievements.map((achievement) => <li key={achievement}>{achievement}</li>)}
+                  </ul>
+                </details>
+              </div>
+            </li>
+          ))}
+        </ol>
       </div>
     </section>
   );
-};
-
-export default ExperienceSection;
+}

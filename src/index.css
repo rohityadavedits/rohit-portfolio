@@ -1,8 +1,7 @@
 @import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,200..800&family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&family=Syncopate:wght@400;700&family=Michroma&display=swap');
 
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import "tailwindcss";
+@config "../tailwind.config.ts";
 
 @layer base {
   :root {
@@ -110,7 +109,9 @@
   }
 
   .glass {
-    @apply bg-card/60 backdrop-blur-md border-glow;
+    @apply bg-card/60 backdrop-blur-md;
+    border: 1px solid hsl(185 80% 55% / 0.2);
+    box-shadow: inset 0 0 20px hsl(185 80% 55% / 0.05), 0 0 20px hsl(185 80% 55% / 0.05);
   }
 
   .section-padding {
@@ -127,5 +128,286 @@
 
   .line-accent {
     @apply h-px bg-gradient-to-r from-transparent via-primary/50 to-transparent;
+  }
+}
+
+/* Reveal prerendered sections when the motion controllers cannot run. */
+@media (scripting: none) {
+  section [style^="opacity:0"] {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .project-grid {
+    max-height: none !important;
+  }
+
+  .project-expand {
+    display: none;
+  }
+}
+
+@layer components {
+  .specialty-card {
+    padding: 1.4rem;
+    border: 1px solid hsl(var(--primary) / 0.18);
+    border-radius: 0.9rem;
+    background: linear-gradient(150deg, hsl(185 30% 10% / 0.6), hsl(var(--card) / 0.82) 63%);
+    box-shadow: inset 0 0 24px hsl(var(--primary) / 0.025);
+    transition: border-color 220ms ease, box-shadow 220ms ease;
+  }
+
+  .specialty-card:hover {
+    border-color: hsl(var(--primary) / 0.42);
+    box-shadow: 0 0 24px hsl(var(--primary) / 0.1);
+  }
+
+  .reference-scene {
+    overflow: hidden;
+    background: radial-gradient(ellipse at 43% 18%, hsl(185 36% 10% / 0.62), transparent 65%);
+  }
+
+  .reference-scene::before,
+  .reference-scene::after {
+    position: absolute;
+    z-index: -1;
+    pointer-events: none;
+    content: "";
+  }
+
+  .reference-scene::before {
+    inset: 0;
+    background-image:
+      linear-gradient(hsl(var(--primary) / 0.075) 1px, transparent 1px),
+      linear-gradient(90deg, hsl(var(--primary) / 0.075) 1px, transparent 1px);
+    background-size: 36px 36px;
+    mask-image: linear-gradient(transparent, #000 18%, #000 82%, transparent);
+  }
+
+  .reference-scene::after {
+    inset: 12% -14% -50%;
+    transform: rotate(-16deg);
+    background:
+      radial-gradient(ellipse at 42% 100%, transparent 53%, hsl(185 80% 43% / 0.12) 53.4%, transparent 54.4%),
+      radial-gradient(ellipse at 63% 101%, transparent 56%, hsl(185 80% 52% / 0.12) 56.6%, transparent 58%),
+      radial-gradient(ellipse at 73% 105%, transparent 60%, hsl(39 90% 55% / 0.1) 60.5%, transparent 61.25%, hsl(39 90% 55% / 0.08) 61.6%, transparent 62%);
+  }
+
+  .reference-kicker {
+    margin-bottom: 0.65rem;
+    color: hsl(var(--primary) / 0.85);
+    font-family: Syncopate, sans-serif;
+    font-size: 0.67rem;
+    font-weight: 700;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+  }
+
+  .reference-gradient {
+    color: transparent;
+    background: linear-gradient(95deg, #35ccdf, #a57adc 56%, #f0a051);
+    background-clip: text;
+  }
+
+  .reference-diamond {
+    position: absolute;
+    pointer-events: none;
+    aspect-ratio: 1;
+    background: linear-gradient(150deg, #15535b 6%, #106976 52%, #0b353c 74%, #0f6470);
+  }
+
+  .reference-diamond--timeline {
+    z-index: -1;
+    top: 6%;
+    left: 37%;
+    width: clamp(12rem, 29vw, 28rem);
+    clip-path: polygon(42% 0, 100% 34%, 60% 97%, 0 58%, 22% 9%);
+    opacity: 0.46;
+  }
+
+  .reference-diamond--skills {
+    top: 15%;
+    right: 21%;
+    width: min(59%, 22rem);
+    clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
+    opacity: 0.37;
+  }
+
+  .experience-track {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .experience-entry {
+    position: relative;
+    display: grid;
+    grid-template-columns: 3.5rem minmax(0, 1fr);
+    align-items: start;
+    gap: 0.9rem;
+    padding-bottom: 1.8rem;
+  }
+
+  .experience-entry:not(:last-child)::before {
+    position: absolute;
+    top: 1.75rem;
+    bottom: -1.75rem;
+    left: 1.75rem;
+    width: 1px;
+    background: hsl(var(--primary) / 0.42);
+    content: "";
+  }
+
+  .experience-badge {
+    --badge-ring: 185 79% 52%;
+    position: relative;
+    display: grid;
+    width: 3.5rem;
+    aspect-ratio: 1;
+    place-items: center;
+    border: 1px solid hsl(var(--badge-ring) / 0.85);
+    border-radius: 50%;
+    background: #0a1619;
+    box-shadow: 0 0 15px hsl(var(--badge-ring) / 0.34), inset 0 0 13px hsl(var(--badge-ring) / 0.15);
+  }
+
+  .experience-badge--violet {
+    --badge-ring: 260 88% 69%;
+    background: #141323;
+  }
+
+  .experience-logo {
+    position: relative;
+    display: block;
+    width: 75%;
+    aspect-ratio: 1;
+    overflow: hidden;
+    border-radius: 50%;
+    background: white;
+  }
+
+  .experience-logo img {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: var(--logo-zoom);
+    max-width: none;
+    height: auto;
+    transform: translate(-50%, var(--logo-offset));
+  }
+
+  .experience-logo--yellow-shutter {
+    --logo-zoom: 225%;
+    --logo-offset: -40%;
+  }
+
+  .experience-logo--innothoughts {
+    --logo-zoom: 105%;
+    --logo-offset: -49%;
+    width: 84%;
+    aspect-ratio: 2;
+    border-radius: 0.3rem;
+  }
+
+  .experience-logo--mindlyft {
+    --logo-zoom: 335%;
+    --logo-offset: -39%;
+  }
+
+  .skill-panel {
+    position: relative;
+    min-width: 0;
+    overflow: hidden;
+    padding: clamp(1rem, 3vw, 2.1rem);
+    border: 1px solid hsl(var(--primary) / 0.22);
+    border-radius: 1.05rem;
+    background: linear-gradient(144deg, hsl(188 31% 11% / 0.92), hsl(var(--background) / 0.8) 68%);
+    box-shadow: inset 0 0 36px hsl(var(--primary) / 0.025);
+  }
+
+  .skill-panel::before,
+  .skill-panel::after {
+    position: absolute;
+    z-index: 1;
+    width: 2rem;
+    height: 2rem;
+    pointer-events: none;
+    border: 0 solid hsl(var(--primary) / 0.68);
+    content: "";
+  }
+
+  .skill-panel::before {
+    top: 0;
+    left: 0;
+    border-width: 2px 0 0 2px;
+    border-top-left-radius: 1rem;
+  }
+
+  .skill-panel::after {
+    right: 0;
+    bottom: 0;
+    border-width: 0 2px 2px 0;
+    border-bottom-right-radius: 1rem;
+  }
+
+  .skill-row {
+    display: flex;
+    min-width: 0;
+    min-height: 3.35rem;
+    align-items: center;
+    gap: 0.55rem;
+    padding-block: 0.65rem;
+    border-bottom: 1px solid hsl(var(--primary) / 0.15);
+  }
+
+  .skill-category {
+    flex-shrink: 0;
+    padding: 0.27rem 0.5rem;
+    border: 1px solid hsl(var(--primary) / 0.25);
+    border-radius: 999px;
+    color: hsl(var(--primary) / 0.93);
+    background: hsl(var(--primary) / 0.07);
+    font-size: 0.625rem;
+    font-weight: 700;
+    line-height: 1;
+    text-transform: uppercase;
+  }
+
+  @media (min-width: 48rem) {
+    .experience-track {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    .experience-track::before {
+      position: absolute;
+      top: 2.15rem;
+      right: 12.5%;
+      left: 12.5%;
+      height: 1px;
+      background: linear-gradient(90deg, hsl(var(--primary) / 0.65) 78%, hsl(260 88% 69% / 0.7));
+      box-shadow: 0 0 10px hsl(var(--primary) / 0.4);
+      content: "";
+    }
+
+    .experience-entry {
+      display: block;
+      padding: 0 0.65rem;
+      text-align: center;
+    }
+
+    .experience-entry:not(:last-child)::before {
+      display: none;
+    }
+
+    .experience-badge {
+      width: 4.3rem;
+      margin: 0 auto 1rem;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .specialty-card {
+      transition: none;
+    }
   }
 }
