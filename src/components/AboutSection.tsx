@@ -55,7 +55,7 @@ const AboutSection = () => {
               Hello, <span className="text-gradient">I am Rohit Yadav</span>
             </h2>
             <p className="text-muted-foreground text-lg md:text-xl leading-relaxed italic">
-              I am a dynamic Video Editor and Visual Artist with over two years of experience crafting high-impact content for digital and marketing platforms. My workflow combines industry-standard tools like Adobe Creative Suite with advanced AI technologies, including Runway, Google Veo, and Topaz Video AI, to deliver cinematic stories with precision and efficiency. I focus on transforming complex ideas into compelling narratives that resonate with audiences, balancing artistic vision with strategic engagement.
+              Over the past 3+ years, I’ve focused on one thing: making visual stories that hold attention. As a Video Editor and Visual Artist, I bridge traditional post-production in Adobe Creative Suite with an AI-driven workflow powered by Kling AI, Google Veo, Seedance, Omni, Claude, and ChatGPT. From scripting and pacing to motion design and AI video generation, I bring technical precision and creative instinct together to turn complex concepts into clean, memorable content.
             </p>
           </motion.div>
         </div>
