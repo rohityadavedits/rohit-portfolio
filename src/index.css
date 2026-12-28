@@ -163,7 +163,7 @@
   }
 
   .reference-scene {
-    overflow: hidden;
+    overflow: clip;
     background: radial-gradient(ellipse at 43% 18%, hsl(185 36% 10% / 0.62), transparent 65%);
   }
 
@@ -216,13 +216,14 @@
     background: linear-gradient(150deg, #15535b 6%, #106976 52%, #0b353c 74%, #0f6470);
   }
 
-  .reference-diamond--timeline {
-    z-index: -1;
-    top: 6%;
-    left: 37%;
-    width: clamp(12rem, 29vw, 28rem);
-    clip-path: polygon(42% 0, 100% 34%, 60% 97%, 0 58%, 22% 9%);
-    opacity: 0.46;
+  #experience {
+    background:
+      radial-gradient(ellipse at 49% 42%, hsl(var(--primary) / 0.065), transparent 68%),
+      linear-gradient(180deg, transparent, hsl(var(--background) / 0.92) 35% 82%, hsl(var(--background) / 0.3));
+  }
+
+  #experience::after {
+    opacity: 0.3;
   }
 
   .reference-diamond--skills {
@@ -254,7 +255,7 @@
     bottom: -1.75rem;
     left: 1.75rem;
     width: 1px;
-    background: hsl(var(--primary) / 0.42);
+    background: hsl(var(--primary) / 0.62);
     content: "";
   }
 
@@ -277,41 +278,9 @@
   }
 
   .experience-logo {
-    position: relative;
-    display: block;
-    width: 75%;
-    aspect-ratio: 1;
-    overflow: hidden;
-    border-radius: 50%;
-    background: white;
-  }
-
-  .experience-logo img {
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    width: var(--logo-zoom);
-    max-width: none;
-    height: auto;
-    transform: translate(-50%, var(--logo-offset));
-  }
-
-  .experience-logo--yellow-shutter {
-    --logo-zoom: 225%;
-    --logo-offset: -40%;
-  }
-
-  .experience-logo--innothoughts {
-    --logo-zoom: 105%;
-    --logo-offset: -49%;
-    width: 84%;
-    aspect-ratio: 2;
-    border-radius: 0.3rem;
-  }
-
-  .experience-logo--mindlyft {
-    --logo-zoom: 335%;
-    --logo-offset: -39%;
+    width: 86%;
+    height: 74%;
+    object-fit: contain;
   }
 
   .skill-panel {
@@ -360,6 +329,16 @@
     border-bottom: 1px solid hsl(var(--primary) / 0.15);
   }
 
+  .skill-logo {
+    opacity: 0.86;
+    transition: opacity 200ms ease, filter 200ms ease;
+  }
+
+  .skill-row:hover .skill-logo {
+    opacity: 1;
+    filter: drop-shadow(0 0 0.35rem hsl(var(--primary) / 0.28));
+  }
+
   .skill-category {
     flex-shrink: 0;
     padding: 0.27rem 0.5rem;
@@ -383,8 +362,8 @@
       top: 2.15rem;
       right: 12.5%;
       left: 12.5%;
-      height: 1px;
-      background: linear-gradient(90deg, hsl(var(--primary) / 0.65) 78%, hsl(260 88% 69% / 0.7));
+      height: 2px;
+      background: linear-gradient(90deg, hsl(var(--primary) / 0.75) 78%, hsl(260 88% 69% / 0.8));
       box-shadow: 0 0 10px hsl(var(--primary) / 0.4);
       content: "";
     }
@@ -405,8 +384,65 @@
     }
   }
 
+  @media (prefers-reduced-motion: no-preference) {
+    .experience-entry[data-experience-visible] > :last-child {
+      animation: experience-reveal 760ms ease-out var(--entry-delay, 0ms) both;
+    }
+
+    .experience-entry[data-experience-visible]:focus-within > :last-child {
+      animation: none;
+    }
+
+    .experience-entry[data-experience-visible] .experience-badge {
+      animation: experience-badge-in 700ms cubic-bezier(0.16, 1, 0.3, 1) var(--entry-delay, 0ms) both;
+    }
+
+    .experience-entry[data-experience-visible]:not(:last-child)::before {
+      transform-origin: top;
+      animation: experience-line-vertical 950ms ease-in-out both;
+    }
+
+    @media (min-width: 48rem) {
+      .experience-track[data-experience-visible]::before {
+        transform-origin: left;
+        animation: experience-line-horizontal 1400ms ease-in-out both;
+      }
+
+      .experience-entry:nth-child(2) { --entry-delay: 130ms; }
+      .experience-entry:nth-child(3) { --entry-delay: 260ms; }
+      .experience-entry:nth-child(4) { --entry-delay: 390ms; }
+    }
+  }
+
+  @keyframes experience-reveal {
+    from {
+      opacity: 0;
+      transform: translateY(1.25rem);
+    }
+  }
+
+  @keyframes experience-badge-in {
+    0% {
+      opacity: 0;
+      transform: scale(0.62);
+    }
+    52% {
+      box-shadow: 0 0 28px hsl(var(--badge-ring) / 0.7), inset 0 0 15px hsl(var(--badge-ring) / 0.25);
+      transform: scale(1.1);
+    }
+  }
+
+  @keyframes experience-line-horizontal {
+    from { transform: scaleX(0); }
+  }
+
+  @keyframes experience-line-vertical {
+    from { transform: scaleY(0); }
+  }
+
   @media (prefers-reduced-motion: reduce) {
-    .specialty-card {
+    .specialty-card,
+    .skill-logo {
       transition: none;
     }
   }

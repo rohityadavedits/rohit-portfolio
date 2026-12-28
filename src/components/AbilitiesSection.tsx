@@ -44,7 +44,7 @@ function SkillPanel({ id, kicker, title, skills, showDiamond = false }: {
           {skills.map((skill) => (
             <li key={skill.name} className="skill-row">
               {"image" in skill ? (
-                <Image src={skill.image} alt="" width={24} height={24} unoptimized className="size-6 shrink-0 object-contain" />
+                <Image src={skill.image} alt="" width={24} height={24} unoptimized className="skill-logo size-6 shrink-0 object-contain" />
               ) : (
                 <span className={`grid size-6 shrink-0 place-items-center rounded-md ${skill.color}`}>
                   <skill.icon size={15} aria-hidden="true" />

@@ -31,6 +31,7 @@ const projects = [
     category: "MOTION GRAPHICS",
     isVertical: true,
     description: "MindLyft AI promo reel: Bridging the gap between college syllabus and hands-on engineering.",
+    keyRole: "Created 2D motion graphics, vector UI animations, and dynamic typography in After Effects, with presenter integration, editing, and sound design in Premiere Pro.",
     video: "https://res.cloudinary.com/deoz95woz/video/upload/v1798360522/AI_skill_gap_ctjoru.mp4",
     thumbnail: "https://res.cloudinary.com/deoz95woz/video/upload/so_1,w_640,h_360,c_fill,g_center,q_auto/v1798360522/AI_skill_gap_ctjoru.jpg",
     preview: "https://res.cloudinary.com/deoz95woz/video/upload/so_0,du_3,w_480,c_limit,q_auto:eco,ac_none/v1798360522/AI_skill_gap_ctjoru.mp4",
@@ -41,6 +42,7 @@ const projects = [
     category: "VIDEO EDITING",
     isVertical: false,
     description: "Fast-paced promo with Pritam Nagrale, showcasing AI in business to drive workshop sign-ups.",
+    keyRole: "Handled end-to-end editing with fast cuts, bold motion graphics, and polished visuals to elevate the overall impact.",
     video: "https://res.cloudinary.com/deoz95woz/video/upload/v1798360098/ad_09_s_u8b5et.mp4",
     thumbnail: "https://res.cloudinary.com/deoz95woz/video/upload/so_1,w_640,h_360,c_fill,g_center,q_auto/v1798360098/ad_09_s_u8b5et.jpg",
     preview: "https://res.cloudinary.com/deoz95woz/video/upload/so_0,du_3,w_480,c_limit,q_auto:eco,ac_none/v1798360098/ad_09_s_u8b5et.mp4",
@@ -51,6 +53,7 @@ const projects = [
     category: "MOTION GRAPHICS",
     isVertical: true,
     description: "MindLyft AI reel: Build a custom AI assistant with Claude, GitHub, and ElevenLabs.",
+    keyRole: "Generated the motion graphics and UI animations with Claude AI (Opus) and voiceover in ElevenLabs, then edited the cuts, SFX, and sound design in Premiere Pro.",
     video: "https://res.cloudinary.com/deoz95woz/video/upload/v1798360686/Turn_your_prompts_into_3D_scenes_by_connecting_Claude_AI_directly_to_Blender_in_under_40_seconds_tqaluv.mp4",
     thumbnail: "https://res.cloudinary.com/deoz95woz/video/upload/so_1,w_640,h_360,c_fill,g_center,q_auto/v1798360686/Turn_your_prompts_into_3D_scenes_by_connecting_Claude_AI_directly_to_Blender_in_under_40_seconds_tqaluv.jpg",
     preview: "https://res.cloudinary.com/deoz95woz/video/upload/so_0,du_3,w_480,c_limit,q_auto:eco,ac_none/v1798360686/Turn_your_prompts_into_3D_scenes_by_connecting_Claude_AI_directly_to_Blender_in_under_40_seconds_tqaluv.mp4",
@@ -71,6 +74,7 @@ const projects = [
     category: "VIDEO EDITING",
     isVertical: true,
     description: "Vibrant, beat-synced streetwear edit with rapid outfit swaps and high-energy transitions.",
+    keyRole: "Beat-mapped with sharp match-cuts, golden hour grading, and a triptych layout to create a punchy, high-end editorial feel.",
     video: "https://res.cloudinary.com/deoz95woz/video/upload/v1798360132/04_IMG_4713_pwd7qi.mp4",
     thumbnail: "https://res.cloudinary.com/deoz95woz/video/upload/so_1,w_640,h_360,c_fill,g_center,q_auto/v1798360132/04_IMG_4713_pwd7qi.jpg",
     preview: "https://res.cloudinary.com/deoz95woz/video/upload/so_0,du_3,w_480,c_limit,q_auto:eco,ac_none/v1798360132/04_IMG_4713_pwd7qi.mp4",
@@ -101,6 +105,7 @@ const projects = [
     category: "MOTION GRAPHICS",
     isVertical: true,
     description: "A short-form video outlining a 5-step, 10-minute morning huddle to streamline business operations.",
+    keyRole: "Executed post-production by synchronizing animated captions with audio, integrating motion graphics, and pacing b-roll to optimize short-form engagement.",
     video: "https://res.cloudinary.com/deoz95woz/video/upload/v1798360607/09_Simplified_logos_RAW_V1_dbsm0v.mp4",
     thumbnail: "https://res.cloudinary.com/deoz95woz/video/upload/so_1,w_640,h_360,c_fill,g_center,q_auto/v1798360607/09_Simplified_logos_RAW_V1_dbsm0v.jpg",
     preview: "https://res.cloudinary.com/deoz95woz/video/upload/so_0,du_3,w_480,c_limit,q_auto:eco,ac_none/v1798360607/09_Simplified_logos_RAW_V1_dbsm0v.mp4",
@@ -267,12 +272,10 @@ const CareerSection = ({ onModalToggle }: CareerSectionProps) => {
                       {project.description}
                     </p>
 
-                    {project.keyRole && (
-                      <div className="pt-4 border-t border-white/5">
-                        <p className="text-[11px] text-primary font-bold uppercase tracking-widest mb-1 opacity-80">Key Impact</p>
-                        <p className="text-xs md:text-[13px] text-foreground/90 leading-relaxed font-medium">{project.keyRole}</p>
-                      </div>
-                    )}
+                    <div className="pt-4 border-t border-white/5">
+                      <p className="text-[11px] text-primary font-bold uppercase tracking-widest mb-1 opacity-80">Key Impact</p>
+                      <p className="text-xs md:text-[13px] text-foreground/90 leading-relaxed font-medium">{project.keyRole}</p>
+                    </div>
                   </div>
                 </div>
               </motion.div>

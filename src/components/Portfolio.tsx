@@ -27,7 +27,7 @@ export default function Portfolio({ about, children }: { about: ReactNode; child
   return (
     <SmoothScroll>
       <CustomCursor isVideoOpen={isVideoOpen} />
-      <div ref={containerRef} className="min-h-screen bg-background/90 text-foreground overflow-x-hidden relative">
+      <div ref={containerRef} className="min-h-screen bg-background/90 text-foreground overflow-x-clip relative">
         {/* Fixed Background Layer */}
         <div className="fixed inset-0 z-0 pointer-events-none">
           {/* Background Image */}
