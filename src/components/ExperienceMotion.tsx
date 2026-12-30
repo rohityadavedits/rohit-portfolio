@@ -6,18 +6,30 @@ export default function ExperienceMotion({ children }: { children: ReactNode }) 
   const container = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    if (!container.current || !("IntersectionObserver" in window)) return;
+    const timeline = container.current;
+    if (!timeline || !("IntersectionObserver" in window)) return;
 
+    const revealThreshold = 0.25;
+    // Start when the entry is visible enough to see the reveal. Reset only after it leaves.
     const observer = new IntersectionObserver((entries) => {
       for (const entry of entries) {
-        entry.target.toggleAttribute("data-experience-visible", entry.intersectionRatio >= 0.15);
+        if (!entry.isIntersecting) {
+          entry.target.removeAttribute("data-experience-visible");
+        } else if (entry.intersectionRatio >= revealThreshold) {
+          entry.target.setAttribute("data-experience-visible", "");
+        }
       }
-    }, { rootMargin: "-64px 0px -56px", threshold: 0.15 });
+    }, { threshold: [0, revealThreshold] });
 
-    for (const element of container.current.querySelectorAll(".experience-track, .experience-entry")) {
+    timeline.setAttribute("data-experience-motion-ready", "");
+    for (const element of timeline.querySelectorAll(".experience-entry")) {
       observer.observe(element);
     }
-    return () => observer.disconnect();
+
+    return () => {
+      observer.disconnect();
+      timeline.removeAttribute("data-experience-motion-ready");
+    };
   }, []);
 
   return <div ref={container}>{children}</div>;

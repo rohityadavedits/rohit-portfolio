@@ -82,9 +82,9 @@ export default function ExperienceSection() {
                   <p className="text-xs font-bold text-primary">{item.year}</p>
                   <h3 className="mt-1.5 font-display text-sm font-bold leading-snug">{item.role}</h3>
                   <p className="mt-1 text-xs text-foreground/80">{item.company}</p>
-                  <p className="mt-2 max-w-[33ch] text-xs leading-relaxed text-foreground/65 md:mx-auto">{item.description}</p>
+                  <p className="mt-2 max-w-[33ch] text-xs leading-relaxed text-foreground/65 lg:mx-auto">{item.description}</p>
                   <details name="experience-contributions" className="group/contributions mt-2.5 text-left">
-                    <summary className="mx-auto flex w-fit cursor-pointer list-none items-center gap-1 rounded text-[11px] font-semibold text-primary/90 transition-colors hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary max-md:mx-0 [&::-webkit-details-marker]:hidden">
+                    <summary className="mx-auto flex w-fit cursor-pointer list-none items-center gap-1 rounded text-[11px] font-semibold text-primary/90 transition-colors hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary max-lg:mx-0 [&::-webkit-details-marker]:hidden">
                       Key contributions
                       <ChevronDown aria-hidden="true" size={12} className="transition-transform group-open/contributions:rotate-180 motion-reduce:transition-none" />
                     </summary>

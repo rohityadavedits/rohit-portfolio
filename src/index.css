@@ -352,7 +352,7 @@
     text-transform: uppercase;
   }
 
-  @media (min-width: 48rem) {
+  @media (min-width: 64rem) {
     .experience-track {
       grid-template-columns: repeat(4, minmax(0, 1fr));
     }
@@ -385,59 +385,72 @@
   }
 
   @media (prefers-reduced-motion: no-preference) {
-    .experience-entry[data-experience-visible] > :last-child {
-      animation: experience-reveal 760ms ease-out var(--entry-delay, 0ms) both;
+    [data-experience-motion-ready] .experience-entry:not([data-experience-visible], :focus-within) > * {
+      opacity: 0;
     }
 
-    .experience-entry[data-experience-visible]:focus-within > :last-child {
+    .experience-entry[data-experience-visible] > :last-child {
+      animation: experience-reveal 640ms cubic-bezier(0.22, 1, 0.36, 1) var(--entry-delay, 0ms) both;
+    }
+
+    .experience-entry[data-experience-visible] > .experience-badge {
+      animation: experience-node-in 540ms cubic-bezier(0.22, 1, 0.36, 1) var(--entry-delay, 0ms) both;
+    }
+
+    .experience-entry[data-experience-visible]:focus-within > * {
       animation: none;
     }
 
-    .experience-entry[data-experience-visible] .experience-badge {
-      animation: experience-badge-in 700ms cubic-bezier(0.16, 1, 0.3, 1) var(--entry-delay, 0ms) both;
-    }
-
-    .experience-entry[data-experience-visible]:not(:last-child)::before {
-      transform-origin: top;
-      animation: experience-line-vertical 950ms ease-in-out both;
-    }
-
-    @media (min-width: 48rem) {
-      .experience-track[data-experience-visible]::before {
-        transform-origin: left;
-        animation: experience-line-horizontal 1400ms ease-in-out both;
+    @media (width < 64rem) {
+      [data-experience-motion-ready] .experience-entry:not([data-experience-visible], :last-child)::before {
+        transform: scaleY(0);
       }
 
-      .experience-entry:nth-child(2) { --entry-delay: 130ms; }
-      .experience-entry:nth-child(3) { --entry-delay: 260ms; }
-      .experience-entry:nth-child(4) { --entry-delay: 390ms; }
+      .experience-entry[data-experience-visible]:not(:last-child)::before {
+        transform-origin: top;
+        animation: experience-draw-vertical 820ms ease-out both;
+      }
+    }
+
+    @media (min-width: 64rem) {
+      [data-experience-motion-ready] .experience-track:not(:has(.experience-entry[data-experience-visible]))::before {
+        transform: scaleX(0);
+      }
+
+      .experience-track:has(.experience-entry[data-experience-visible])::before {
+        transform-origin: left;
+        animation: experience-draw-horizontal 1000ms ease-out both;
+      }
+
+      .experience-entry {
+        --entry-offset-x: -1.5rem;
+        --entry-offset-y: 0rem;
+      }
+
+      .experience-entry:nth-child(2) { --entry-delay: 95ms; }
+      .experience-entry:nth-child(3) { --entry-delay: 190ms; }
+      .experience-entry:nth-child(4) { --entry-delay: 285ms; }
     }
   }
 
   @keyframes experience-reveal {
-    from {
-      opacity: 0;
-      transform: translateY(1.25rem);
-    }
+    from { opacity: 0; transform: translate(var(--entry-offset-x, 0rem), var(--entry-offset-y, 1.5rem)); }
+    to { opacity: 1; transform: translate(0, 0); }
   }
 
-  @keyframes experience-badge-in {
-    0% {
-      opacity: 0;
-      transform: scale(0.62);
-    }
-    52% {
-      box-shadow: 0 0 28px hsl(var(--badge-ring) / 0.7), inset 0 0 15px hsl(var(--badge-ring) / 0.25);
-      transform: scale(1.1);
-    }
+  @keyframes experience-node-in {
+    from { opacity: 0; transform: scale(0.5); }
+    to { opacity: 1; transform: scale(1); }
   }
 
-  @keyframes experience-line-horizontal {
+  @keyframes experience-draw-horizontal {
     from { transform: scaleX(0); }
+    to { transform: scaleX(1); }
   }
 
-  @keyframes experience-line-vertical {
+  @keyframes experience-draw-vertical {
     from { transform: scaleY(0); }
+    to { transform: scaleY(1); }
   }
 
   @media (prefers-reduced-motion: reduce) {
